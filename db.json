@@ -1,0 +1,17 @@
+{
+  "countries": [
+    { "id": 1, "name": "Colombia" },
+    { "id": 2, "name": "Argentina" }
+  ],
+  "regions": [
+    { "id": 1, "name": "Antioquia", "countryId": 1 },
+    { "id": 2, "name": "Cundinamarca", "countryId": 1 },
+    { "id": 3, "name": "Buenos Aires", "countryId": 2 }
+  ],
+  "cities": [
+    { "id": 1, "name": "Medellín", "regionId": 1 },
+    { "id": 2, "name": "Bogotá", "regionId": 2 }
+  ],
+  "companies": [],
+  "branches": []
+}
