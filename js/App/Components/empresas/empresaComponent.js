@@ -14,15 +14,19 @@ export class EmpresaComponent extends HTMLElement {
             <div class="component-container">
                 <nav class="component-nav">
                     <button class="nav-button active" data-tab="registrar">Registrar</button>
-                    <button class="nav-button" data-tab="listar-paises">Listar Países</button>
+                    <button class="nav-button" data-tab="listar-paises">Listar Paises</button>
                     <button class="nav-button" data-tab="listar-regiones">Listar Regiones</button>
                     <button class="nav-button" data-tab="listar-ciudades">Listar Ciudades</button>
+                    <button class="nav-button" data-tab="listar-companias">Listar Compañias</button>
+                    <button class="nav-button" data-tab="listar-sucursales">Listar Sucursales</button>
                 </nav>
                 <div class="component-content">
                     <div id="registrar" class="tab-pane active"><reg-empresa></reg-empresa></div>
                     <div id="listar-paises" class="tab-pane"><lst-empresa data-resource="countries"></lst-empresa></div>
                     <div id="listar-regiones" class="tab-pane"><lst-empresa data-resource="regions"></lst-empresa></div>
                     <div id="listar-ciudades" class="tab-pane"><lst-empresa data-resource="cities"></lst-empresa></div>
+                    <div id="listar-companias" class="tab-pane"><lst-empresa data-resource="companies"></lst-empresa></div>
+                    <div id="listar-sucursales" class="tab-pane"><lst-empresa data-resource="branches"></lst-empresa></div>
                 </div>
             </div>
         `;
@@ -49,6 +53,14 @@ export class EmpresaComponent extends HTMLElement {
                 data = await api.getCities();
                 headers = [{ key: 'id', text: 'ID' }, { key: 'name', text: 'Nombre' }, { key: 'regionId', text: 'Region ID' }];
                 break;
+            case 'companies':
+                data = await api.getCompanies();
+                headers = [{ key: 'id', text: 'ID' }, { key: 'name', text: 'Nombre' }, { key: 'address', text: 'Direccion' }, { key: 'email', text: 'Email' }, { key: 'cityId', text: 'City ID' }];
+                break;
+            case 'branches':
+                data = await api.getBranches();
+                headers = [{ key: 'id', text: 'ID' }, { key: 'name', text: 'Nombre' }, { key: 'address', text: 'Direccion' }, { key: 'email', text: 'Email' }, { key: 'phone', text: 'Telefono' }, { key: 'cityId', text: 'City ID' }, { key: 'companyId', text: 'Company ID' }];
+                break;
         }
         listComponent.renderTable(data, headers);
     }
@@ -66,8 +78,6 @@ export class EmpresaComponent extends HTMLElement {
                 this.handleTabClick(targetId);
             });
         });
-
-        this.handleTabClick('listar-paises');
     }
 }
 customElements.define('empresa-component', EmpresaComponent);

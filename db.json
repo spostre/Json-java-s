@@ -1,17 +1,70 @@
 {
   "countries": [
-    { "id": 1, "name": "Colombia" },
-    { "id": 2, "name": "Argentina" }
+    {
+      "id": 1,
+      "name": "Colombia"
+    },
+    {
+      "id": 2,
+      "name": "Argentina"
+    },
+    {
+      "name": "bolivia",
+      "id": 3
+    }
   ],
   "regions": [
-    { "id": 1, "name": "Antioquia", "countryId": 1 },
-    { "id": 2, "name": "Cundinamarca", "countryId": 1 },
-    { "id": 3, "name": "Buenos Aires", "countryId": 2 }
+    {
+      "id": 1,
+      "name": "Antioquia",
+      "countryId": 1
+    },
+    {
+      "id": 2,
+      "name": "Cundinamarca",
+      "countryId": 1
+    },
+    {
+      "id": 3,
+      "name": "Buenos Aires",
+      "countryId": 2
+    },
+    {
+      "name": "santi",
+      "countryId": 1,
+      "id": 4
+    }
   ],
   "cities": [
-    { "id": 1, "name": "Medellín", "regionId": 1 },
-    { "id": 2, "name": "Bogotá", "regionId": 2 }
+    {
+      "id": 1,
+      "name": "Medellín",
+      "regionId": 1
+    },
+    {
+      "id": 2,
+      "name": "Bogotá",
+      "regionId": 2
+    }
   ],
-  "companies": [],
-  "branches": []
+  "companies": [
+    {
+      "name": "EO",
+      "address": "aqui",
+      "email": "lsls@hotmail",
+      "cityId": 1,
+      "id": 1
+    }
+  ],
+  "branches": [
+    {
+      "name": "ls",
+      "address": "sd",
+      "email": "sdad@gmail.com",
+      "phone": "888",
+      "cityId": 1,
+      "companyId": 1,
+      "id": 1
+    }
+  ]
 }
